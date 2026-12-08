@@ -171,12 +171,15 @@ Each service is translated to a `systemd` service unit `khepri-service-<canonica
 | [`networks.aliases`](https://docs.docker.com/compose/compose-file/05-services/#aliases) | ❌ | |
 | [`networks.ipv*_address`](https://docs.docker.com/compose/compose-file/05-services/#ipv4_address-ipv6_address) | ❌ | |
 | [`network_mode`](https://docs.docker.com/compose/compose-file/05-services/#network_mode) | ❌ | |
-| [`privileged`](https://docs.docker.com/compose/compose-file/05-services/#privileged) | ❌ | |
+| [`privileged`](https://docs.docker.com/compose/compose-file/05-services/#privileged) | ✅ | |
 | [`extra_hosts`](https://docs.docker.com/compose/compose-file/05-services/#extra_hosts) | ✅ | |
 | [`sysctls`](https://docs.docker.com/compose/compose-file/05-services/#sysctls) | ❌ | |
 | [`shm_size`](https://docs.docker.com/compose/compose-file/05-services/#shm_size) | ❌ | |
 | [`runtime`](https://docs.docker.com/compose/compose-file/05-services/#runtime) | ❌ | |
-| [`security_opt`](https://docs.docker.com/compose/compose-file/05-services/#security_opt) | ❌ | |
+| [`security_opt`](https://docs.docker.com/compose/compose-file/05-services/#security_opt) | ✅ | As `securityOpt` |
+| [`read_only`](https://docs.docker.com/compose/compose-file/05-services/#read_only) | ✅ | As `readOnly` |
+| [`user`](https://docs.docker.com/compose/compose-file/05-services/#user) | ✅ | |
+| [`tmpfs`](https://docs.docker.com/compose/compose-file/05-services/#tmpfs) | ✅ | List of `<path>[:<options>]` |
 | [`command`](https://docs.docker.com/compose/compose-file/05-services/#command) | ✅ | |
 | [`healthcheck`](https://docs.docker.com/compose/compose-file/05-services/#healthcheck) | ✅ |  |
 | [`hostname`](https://docs.docker.com/compose/compose-file/05-services/#hostname) | ❌ | |

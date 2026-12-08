@@ -19,6 +19,9 @@ rec {
   _mkExtraOptionsForRepeatableOptions =
     option: values: map (value: _formatExtraOption option value) values;
 
+  # Boolean options are flags without a value, emitted only when enabled. E.g., --read-only.
+  _mkExtraOptionsForBoolOption = option: enabled: optional enabled "--${option}";
+
   _mkExtraOptionsForHealthcheck =
     backend: healthcheckOptions:
     [ ]
@@ -87,6 +90,7 @@ rec {
         ports
         entrypoint
         labels
+        user
         ;
 
       # Distinguish images based on whether they are provided only with their name (e.g. traefik)
@@ -118,6 +122,10 @@ rec {
         ++ (_mkExtraOptionsForRepeatableOptions "cap-add" serviceObject.capAdd)
         ++ (_mkExtraOptionsForRepeatableOptions "cap-drop" serviceObject.capDrop)
         ++ (_mkExtraOptionsForRepeatableOptions "add-host" serviceObject.extraHosts)
+        ++ (_mkExtraOptionsForRepeatableOptions "security-opt" serviceObject.securityOpt)
+        ++ (_mkExtraOptionsForRepeatableOptions "tmpfs" serviceObject.tmpfs)
+        ++ (_mkExtraOptionsForBoolOption "read-only" serviceObject.readOnly)
+        ++ (_mkExtraOptionsForBoolOption "privileged" serviceObject.privileged)
         ++ (_mkExtraOptionsForOptionalOption "cpus" serviceObject.cpus)
         ++ (_mkExtraOptionsForOptionalOption "memory" serviceObject.memory)
         ++ (_mkExtraOptionsForOptionalOption "memory-reservation" serviceObject.memoryReservation)

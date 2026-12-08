@@ -116,6 +116,37 @@ let
           type = types.listOf types.str;
           default = [ ];
         };
+        securityOpt = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [
+            "no-new-privileges"
+            "seccomp=/etc/khepri/seccomp.json"
+          ];
+          description = "Security options passed as `--security-opt`, e.g. a seccomp profile or `systempaths=unconfined`.";
+        };
+        readOnly = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Mount the container's root filesystem read-only (`--read-only`).";
+        };
+        privileged = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Run the container with all capabilities and host devices (`--privileged`).";
+        };
+        user = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "1000:1000";
+          description = "User (and optionally group) the container process runs as (`--user`).";
+        };
+        tmpfs = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [ "/tmp:size=64m" ];
+          description = "tmpfs mounts as `<path>[:<options>]` (`--tmpfs`).";
+        };
         labels = mkOption {
           type = types.attrsOf types.str;
           default = { };
