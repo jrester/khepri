@@ -183,8 +183,11 @@ rec {
           ) dependsOnServiceCompletedServiceObjects;
         RemainAfterExit = mkIf isAwaitedForCompletion true;
       };
-      startLimitBurst = 3;
-      startLimitIntervalSec = 30;
+      # Compose never stops restarting a container, so a restarting unit has no start limit: the
+      # backoff above spaces out its attempts. With one, the first 100ms-spaced retries would use
+      # it up while e.g. a dependency outside the composition is still coming up.
+      startLimitBurst = mkOverride 500 3;
+      startLimitIntervalSec = mkOverride 500 (if serviceObject.restart == "no" then 30 else 0);
 
       after = dependencies;
       # `docker.service` is already part of `after`, however putting it also into `wants` adds a stricter dependency.
